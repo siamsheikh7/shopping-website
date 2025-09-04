@@ -9,7 +9,7 @@ const Navbar = () => {
   return (
     
     <section className='bg-rose-500 text-white'>
-        <div className='max-w-7xl mx-auto px-15 h-[14vh]'>
+        <div className='max-w-7xl mx-auto px-23 h-[14vh]'>
             <div className='py-7 flex items-center justify-between'>
                 <div className=''>
                     <a href="#" className='flex text-white-800 justify-center items-center text-3xl font-semibold'>Sh<span className='items-center'><img className='flex items-center justify-center w-7 h-7' src={o_img} alt="" /></span>pping</a>

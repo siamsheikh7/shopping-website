@@ -1,10 +1,12 @@
 import React from 'react'
 import Navbar from './Component/Navbar/Navbar'
+import Home from './Pages/Home'
 
 const App = () => {
   return (
     <>
     <Navbar/>
+    <Home/>
 
     </>
   )

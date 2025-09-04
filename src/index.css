@@ -1,1 +1,4 @@
 @import "tailwindcss";
+body{
+    background: 'bg-rose-100';
+}

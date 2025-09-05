@@ -8,6 +8,7 @@ import TodayOfferSecond from '../Component/HomePage/TodayOfferSecond';
 import Test from '../Component/HomePage/Test';
 import Banner from '../Component/HomePage/Banner';
 import TrendingProdcuts from '../Component/HomePage/TrendingProdcuts';
+import ProductBanner from '../Component/HomePage/ProductBanner';
 
 
 const Home = () => {
@@ -21,6 +22,7 @@ const Home = () => {
     <Test/>
     <Banner/>
     <TrendingProdcuts/>
+    <ProductBanner/>
     
         
     </>

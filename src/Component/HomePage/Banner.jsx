@@ -30,7 +30,7 @@ const Banner = () => {
               Exclusive Shopping Deals: Save More Today on Fashion and
               Accessories
             </h1>
-            <p className="mt-4 text-lg md:text-lg lg:text-lg text-white leading-relaxed">
+            <p className="mt-4  text-white leading-relaxed">
               Discover unbeatable shopping deals on fashion, gadgets, and
               accessories. Shop today to enjoy massive savings, premium quality
               products, and exciting limited-time discounts just for you.

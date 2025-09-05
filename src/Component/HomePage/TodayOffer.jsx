@@ -75,6 +75,7 @@ const TodayOffer = () => {
     <section className="bg-rose-50 py-12">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Title */}
+        
         <h2 className="text-2xl font-bold mb-8 text-gray-800">
                   Today’s Special Offers
         </h2>

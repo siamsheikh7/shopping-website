@@ -23,6 +23,7 @@ const Home = () => {
     <Banner/>
     <TrendingProdcuts/>
     <ProductBanner/>
+    <Product />
     
         
     </>

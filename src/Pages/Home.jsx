@@ -4,6 +4,10 @@ import Offers from '../Component/HomePage/Offers';
 import Category from '../Component/HomePage/Category';
 import Product from '../Component/HomePage/Product';
 import TodayOffer from '../Component/HomePage/TodayOffer';
+import TodayOfferSecond from '../Component/HomePage/TodayOfferSecond';
+import Test from '../Component/HomePage/Test';
+import Banner from '../Component/HomePage/Banner';
+import TrendingProdcuts from '../Component/HomePage/TrendingProdcuts';
 
 
 const Home = () => {
@@ -13,6 +17,10 @@ const Home = () => {
     <Offers/>
     <Category/>
     <TodayOffer/>
+    <TodayOfferSecond/>
+    <Test/>
+    <Banner/>
+    <TrendingProdcuts/>
     
         
     </>

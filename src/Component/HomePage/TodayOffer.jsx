@@ -7,6 +7,10 @@ import "swiper/css/pagination";
 
 import hot_deal_1 from "../../assets/Hot_deal_1.jpg";
 import hot_deal_2 from "../../assets/hot_img_2.jpg";
+import hot_deal_3 from '../../assets/awesome_t-shirt.jpg';
+import hot_deal_4 from '../../assets/t-shirt-8.jpg';
+import hot_deal_5 from '../../assets/t-shirt-10.jpg';
+import hot_deal_6 from '../../assets/t-shirt-20.jpg';
 import { FaStar } from "react-icons/fa";
 
 const TodayOffer = () => {
@@ -32,7 +36,7 @@ const TodayOffer = () => {
     {
       id: 3,
       name: "Men's T-Shirt",
-      img: hot_deal_2,
+      img: hot_deal_5,
       price: "1200tk",
       oldPrice: "1500tk",
       rating: 4,
@@ -40,12 +44,30 @@ const TodayOffer = () => {
     },
     {
       id: 4,
+      name: "t-shirt",
+      img: hot_deal_4,
+      price: "800tk",
+      oldPrice: "1200tk",
+      rating: 5,
+      views: 20,
+    },
+    {
+      id: 5,
       name: "Women’s Makeup Kit",
-      img: hot_deal_2,
+      img: hot_deal_5,
       price: "3000tk",
       oldPrice: "3500tk",
       rating: 5,
       views: 6,
+    },
+    {
+      id: 6,
+      name: "T-shrt",
+      img: hot_deal_6,
+      price: "2000tk",
+      oldPrice: "3500tk",
+      rating: 5,
+      views: 8,
     },
   ];
 
@@ -53,24 +75,20 @@ const TodayOffer = () => {
     <section className="bg-rose-50 py-12">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Title */}
-        <h1 className="text-3xl font-bold text-zinc-800 mb-8">
-          Hot Deals of the Day
-        </h1>
+        <h2 className="text-2xl font-bold mb-8 text-gray-800">
+                  Today’s Special Offers
+        </h2>
 
         {/* Swiper Carousel */}
         <Swiper
           modules={[Autoplay]}
           spaceBetween={20}
-          slidesPerView={2}
-          
-        
+          slidesPerView={2}       
           autoplay={{
           delay: 2500,
           disableOnInteraction: false,
-
         }}
-          loop
-          
+          loop          
           className="pb-12"
         >
           {products.map((product) => (

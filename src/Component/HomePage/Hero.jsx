@@ -3,7 +3,7 @@ import hero_img from '../../assets/hero.png';
 
 const Hero = () => {
   return (
-    <section className='bg-rose-50'>
+    <section className='bg-rose-50 pt-20'>
         <div className='max-w-6xl min-h-screen mx-auto px-10 flex-row items-center'>
             <div className=''>
                 <div className='flex justify-center items-center'>

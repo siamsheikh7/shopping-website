@@ -13,9 +13,7 @@ const Footer = () => {
   return (
     <footer className="bg-gray-900 text-gray-200 mt-20">
       <div className="max-w-6xl mx-auto px-6 py-12">
-        {/* Top Section: 4 Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Logo & Contact */}
           <div>
             <a href="#" className="flex items-center text-3xl font-bold text-white">
               Sh
@@ -55,7 +53,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Company */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Company</h3>
             <ul className="space-y-2 text-sm">
@@ -72,7 +69,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* My Account */}
+      
           <div>
             <h3 className="text-lg font-semibold mb-4">My Account</h3>
             <ul className="space-y-2 text-sm">
@@ -89,7 +86,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Customer Service */}
+          
           <div>
             <h3 className="text-lg font-semibold mb-4">Customer Service</h3>
             <ul className="space-y-2 text-sm">
@@ -107,7 +104,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Footer Bottom */}
+     
         <div className="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between">
           <p className="text-sm">
             2025 &copy; All Rights Reserved <span className="font-semibold">errorIT</span>

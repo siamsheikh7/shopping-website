@@ -3,15 +3,17 @@ import { FaHeart } from "react-icons/fa";
 import { FaCartShopping } from "react-icons/fa6";
 import { IoSearch } from "react-icons/io5";
 import o_img from '../../assets/O-img.png';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [menu, SetMenu] = useState('Home');
 
   return (
     <nav className='fixed top-0 left-0 w-full bg-rose-500 text-white shadow-md z-50'>
       <div className='max-w-7xl mx-auto px-6 md:px-10 h-[14vh] flex items-center justify-between'>
         
-        {/* Logo */}
+       
         <a href="#" className='flex items-center text-3xl font-semibold'>
           Sh
           <span className='mx-1'>
@@ -20,12 +22,11 @@ const Navbar = () => {
           pping
         </a>
 
-        {/* Desktop Menu */}
         <ul className='hidden md:flex items-center gap-x-10'>
-          <li><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'>Home</a></li>
-          <li><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'>Products</a></li>
-          <li><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'>About</a></li>
-          <li><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'>Contact</a></li>
+          <li onClick={()=>{SetMenu('Home')}}><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'><Link to='/'>Home</Link></a></li>
+          <li onClick={()=>{SetMenu('products')}}><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'><Link to='/products'>Products</Link></a></li>
+          <li onClick={()=>{SetMenu('about')}}><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'><Link to='/about'>About</Link></a></li>
+          <li onClick={()=>{SetMenu('contact')}}><a href="#" className='font-semibold tracking-wide hover:text-zinc-200 transition'><Link to='/contact'>Contact</Link></a></li>
         </ul>
 
         {/* Icons */}

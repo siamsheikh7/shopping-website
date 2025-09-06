@@ -10,6 +10,7 @@ import Banner from '../Component/HomePage/Banner';
 import TrendingProdcuts from '../Component/HomePage/TrendingProdcuts';
 import ProductBanner from '../Component/HomePage/ProductBanner';
 import AppsBanner from '../Component/HomePage/AppsBanner';
+import Brand from '../Component/HomePage/Brand';
 
 
 const Home = () => {
@@ -26,6 +27,7 @@ const Home = () => {
     <ProductBanner/>
     <Product />
     <AppsBanner/>
+    <Brand/>
     
         
     </>

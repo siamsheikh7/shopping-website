@@ -7,7 +7,7 @@ import { MdZoomOutMap } from "react-icons/md";
 const Product = () => {
   const categories = ["All", "Electronics", "T-Shirt", "Woman MakeUp", "Smart Watch"];
   const [activeTab, setActiveTab] = useState("All");
-  const [zoomImg, setZoomImg] = useState(null); // For modal
+  const [zoomImg, setZoomImg] = useState(null); 
 
   const filteredProducts =
     activeTab === "All"
@@ -69,7 +69,7 @@ const Product = () => {
               <div className="p-4 text-center">
                 <h3 className="text-lg font-semibold">{product.name}</h3>
 
-                {/* Rating stars */}
+            
                 <div className="flex justify-center items-center gap-1 mt-2">
                   {Array.from({ length: 5 }, (_, index) => (
                     <FaStar
@@ -82,14 +82,14 @@ const Product = () => {
                   <span className="text-gray-500 ml-2">({product.views} views)</span>
                 </div>
 
-                {/* Price */}
+           
                 <div className="flex justify-center gap-2 mt-2">
                   <span className="text-rose-600 font-bold">{product.price}</span>
                   <span className="line-through text-gray-400">{product.oldPrice}</span>
                 </div>
 
-                {/* Add to Cart button */}
-                <button className="mt-4 bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2 rounded-lg text-white text-sm transition-all duration-300 hover:scale-105 hover:to-rose-600">
+                
+                <button className="mt-4 bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2 rounded-lg cursor-pointer text-white text-sm transition-all duration-300 hover:scale-105 hover:to-rose-600">
                   Add to Cart
                 </button>
               </div>
@@ -98,7 +98,7 @@ const Product = () => {
         </div>
       </div>
 
-      {/* Zoom Modal */}
+   
       {zoomImg && (
         <div
           className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"

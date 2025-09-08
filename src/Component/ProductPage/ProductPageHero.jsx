@@ -2,6 +2,7 @@ import React from 'react';
 import background_img from '../../assets/product-background-2.jpg';
 
 const ProductPageHero = () => {
+  
   return (
     <section
       className="w-full h-[500px] bg-center bg-cover flex items-center justify-center text-center"

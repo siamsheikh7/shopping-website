@@ -1,18 +1,18 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaCcMastercard, FaCcVisa, FaCcPaypal, FaCcAmex } from "react-icons/fa";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState("mastercard");
+  const [showPopup, setShowPopup] = useState(false);
 
-  // Example products in cart
   const cartItems = [
     { id: 1, name: "Luxury Chair", price: 249, quantity: 1 },
     { id: 2, name: "Leather Sofa", price: 499, quantity: 2 },
   ];
 
   const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const tax = subtotal * 0.1; // 10% tax example
+  const tax = subtotal * 0.1;
   const total = subtotal + tax;
 
   const paymentMethods = [
@@ -22,6 +22,18 @@ const Payment = () => {
     { id: "amex", icon: <FaCcAmex className="text-3xl text-blue-700" />, label: "Amex" },
   ];
 
+  const handlePayClick = (e) => {
+    e.preventDefault();
+    setShowPopup(true); // Show confirmation popup
+  };
+
+  const confirmPayment = () => {
+    setShowPopup(false);
+    alert("Payment confirmed!"); // Replace with actual payment logic
+  };
+
+  const cancelPayment = () => setShowPopup(false);
+
   return (
     <div className="pt-40 max-w-5xl mx-auto px-6">
       <motion.h1
@@ -29,10 +41,10 @@ const Payment = () => {
         animate={{ y: 0, opacity: 1 }}
         className="text-3xl font-bold mb-10 text-gray-800 text-center"
       >
-        Place payment
+        Place Payment
       </motion.h1>
 
-      <div className="flex flex-col  lg:flex-row gap-8">
+      <div className="flex flex-col lg:flex-row gap-8">
         {/* Order Summary */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -116,6 +128,7 @@ const Payment = () => {
               />
             </div>
             <motion.button
+              onClick={handlePayClick}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               type="submit"
@@ -126,6 +139,44 @@ const Payment = () => {
           </form>
         </motion.div>
       </div>
+
+      {/* Confirmation Popup */}
+      <AnimatePresence>
+        {showPopup && (
+          <motion.div
+            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="bg-white rounded-2xl p-8 w-96 text-center"
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.8 }}
+            >
+              <h2 className="text-xl font-bold mb-4 text-gray-800">Confirm Payment</h2>
+              <p className="text-gray-600 mb-4">
+                You are about to pay <span className="font-semibold">${total.toFixed(2)}</span> using <span className="font-semibold">{selectedPayment}</span>.
+              </p>
+              <div className="flex justify-center gap-4">
+                <button
+                  onClick={confirmPayment}
+                  className="bg-rose-600 text-white px-6 py-2 rounded-lg hover:bg-rose-700 transition"
+                >
+                  Confirm
+                </button>
+                <button
+                  onClick={cancelPayment}
+                  className="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg hover:bg-gray-400 transition"
+                >
+                  Cancel
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

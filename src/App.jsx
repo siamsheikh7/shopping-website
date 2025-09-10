@@ -10,6 +10,8 @@ import LogIn from "./Component/LogInSignIn/LogIn";
 import SignIn from "./Component/LogInSignIn/SignIn";
 import Cart from "./Pages/Cart";
 import Payment from "./Pages/Payment";
+import SingleProductView from "./Pages/SingleProductView";
+
 
 const App = () => {
   return (
@@ -19,6 +21,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/product/:id" element={<SingleProductView/>}/>
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/sign-in" element={<SignIn/>} />

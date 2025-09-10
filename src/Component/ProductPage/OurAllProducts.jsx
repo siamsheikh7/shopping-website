@@ -4,6 +4,7 @@ import { MdOutlineZoomOutMap } from "react-icons/md";
 import { IoMdClose } from "react-icons/io";
 import { FaCartShopping } from "react-icons/fa6";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import { products } from "../../assets/Products";
 
@@ -200,12 +201,13 @@ const OurAllProducts = () => {
                   className="w-full h-40 sm:h-48 object-contain mb-4"
                   whileHover={{ scale: 1.05 }}
                 />
-                <a
-                  href={`/product/${product.id}`}
+                {/* Product Name as Link */}
+                <Link
+                  to={`/product/${product.id}`}
                   className="text-lg font-medium text-gray-800 hover:text-gray-600 hover:scale-105 cursor-pointer transition block mb-1"
                 >
                   {product.name}
-                </a>
+                </Link>
                 <div className="flex items-center gap-1 mt-1">
                   {[...Array(5)].map((_, i) => (
                     <FaStar

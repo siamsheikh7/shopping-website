@@ -8,10 +8,8 @@ export default function AboutPageInfo() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-rose-50 via-white to-rose-50">
       {/* decorative background */}
-      <div className="pointer-events-none absolute inset-0 opacity-60">
-        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-rose-200 blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-rose-300 blur-3xl" />
-      </div>
+      <div className="absolute -top-20 -left-20 w-96 h-96 bg-rose-200 rounded-full opacity-30 animate-pulse"></div>
+      <div className="absolute -bottom-20 -right-20 w-72 h-72 bg-rose-300 rounded-full opacity-20 animate-pulse"></div>
 
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
@@ -124,13 +122,13 @@ export default function AboutPageInfo() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
-                className="rounded-2xl bg-gradient-to-b from-rose-500 to-rose-600 px-5 py-2.5 text-base font-semibold text-white shadow-lg shadow-rose-200 transition-transform duration-300 hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-rose-300"
+                className="rounded-lg bg-gradient-to-b from-rose-500 to-rose-600 px-5 py-2.5 text-base font-semibold text-white shadow-lg shadow-rose-200 transition-transform duration-300 hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-rose-300"
               >
                 Contact Us
               </a>
               <a
                 href="#learn-more"
-                className="rounded-2xl border border-rose-200 bg-white/70 px-5 py-2.5 text-base font-semibold text-rose-700 backdrop-blur transition-colors hover:bg-rose-50"
+                className="rounded-lg border border-rose-200 bg-white/70 px-5 py-2.5 text-base font-semibold text-rose-700 backdrop-blur transition-colors hover:bg-rose-50"
               >
                 Learn More
               </a>

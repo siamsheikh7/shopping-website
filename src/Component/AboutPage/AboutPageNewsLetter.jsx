@@ -21,7 +21,7 @@ const AboutPageNewsLetter = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-3xl md:text-4xl font-bold text-rose-600 mb-2"
+              className="text-2xl md:text-3xl font-bold text-rose-600 mb-2"
             >
               Join Our Exclusive Newsletter
             </motion.h2>
@@ -29,7 +29,7 @@ const AboutPageNewsLetter = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-gray-600"
+              className="text-gray-600 mt-6"
             >
               Get weekly updates on new products, special offers, and expert tips. Never miss out!
             </motion.p>
@@ -40,18 +40,18 @@ const AboutPageNewsLetter = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 w-full md:w-auto"
+            className="flex flex-col sm:flex-row w-full md:w-auto"
           >
             <motion.input
               whileFocus={{ scale: 1.05, borderColor: '#F43F5E', boxShadow: '0 0 10px rgba(244, 63, 94, 0.3)' }}
               type="email"
               placeholder="Your email address"
-              className="px-4 py-3 rounded-xl border border-gray-300 focus:outline-none flex-1 transition"
+              className="px-4 py-3  border border-gray-300 focus:outline-none flex-1 transition"
             />
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-6 py-3 bg-rose-600 text-white rounded-xl hover:bg-rose-700 transition font-semibold"
+              className="px-6 py-3 bg-rose-600 text-white cursor-pointer hover:bg-rose-700 transition font-semibold"
             >
               Subscribe
             </motion.button>

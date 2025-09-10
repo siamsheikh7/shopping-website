@@ -13,8 +13,8 @@ const ContactPageLocation = () => {
           transition={{ duration: 0.7 }}
           className="bg-white p-10 rounded-3xl shadow-xl flex-1"
         >
-          <h2 className="text-3xl font-bold text-rose-600 mb-6">
-            Send Us a Message
+          <h2 className="text-2xl font-bold text-rose-600 mb-6">
+            Send Us A Message
           </h2>
 
           <form className="space-y-5">
@@ -28,11 +28,7 @@ const ContactPageLocation = () => {
               placeholder="Email Address"
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400 transition"
             />
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400 transition"
-            />
+           
             <textarea
               placeholder="Your Message"
               rows="5"
@@ -41,7 +37,7 @@ const ContactPageLocation = () => {
 
             <button
               type="submit"
-              className="w-full bg-rose-600 text-white py-3 rounded-xl hover:bg-rose-700 transition font-semibold"
+              className="w-full bg-rose-600 text-white py-3 rounded-xl hover:bg-gradient-to-b from-rose-600 to-rose-700 cursor-pointer transition font-semibold"
             >
               Send Message
             </button>

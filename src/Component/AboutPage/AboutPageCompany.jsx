@@ -48,7 +48,7 @@ const item = {
 
 export default function AboutPageCompany() {
   return (
-    <section className="relative bg-gradient-to-b from-white to-rose-50 py-20">
+    <section className="relative bg-rose-50 py-20">
       <div className="mx-auto max-w-3xl px-6">
         <h2 className="text-3xl font-bold text-gray-900 text-center sm:text-4xl">
           Our Journey Together

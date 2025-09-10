@@ -33,9 +33,10 @@ const AboutPageQustion = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-r from-rose-50 to-white">
+    <section className="py-20 bg-rose-50">
+      
       <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-4xl font-bold text-rose-600 text-center mb-12">
+        <h2 className="text-3xl font-bold text-rose-600 text-center mb-12">
           Frequently Asked Questions
         </h2>
 
@@ -53,7 +54,7 @@ const AboutPageQustion = () => {
               >
                 <button
                   onClick={() => toggleIndex(index)}
-                  className="w-full flex justify-between items-center px-6 py-5 focus:outline-none group"
+                  className="w-full cursor-pointer flex justify-between items-center px-6 py-5 focus:outline-none group"
                 >
                   <span className="text-lg font-medium text-gray-800 group-hover:text-rose-600 transition">
                     {item.question}

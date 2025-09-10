@@ -74,7 +74,7 @@ const itemVariants = {
 
 export default function Offers() {
   return (
-    <section className="relative bg-gradient-to-b from-rose-50 to-white py-20">
+    <section className="relative bg-rose-50 py-20">
       {/* Decorative background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-[-50px] left-[-50px] h-72 w-72 rounded-full bg-rose-200 opacity-40 blur-3xl" />

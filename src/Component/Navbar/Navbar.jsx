@@ -96,14 +96,14 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-4 text-xl relative">
           <IoSearch className="cursor-pointer" onClick={() => setSearchOpen(true)} />
           <FaUser className="cursor-pointer" onClick={() => { setLoginOpen(true); setIsSignup(false); }} />
-          <div className="relative cursor-pointer">
-            <FaCartShopping className="text-2xl" onClick={addToCart} />
-            {cartCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-yellow-400 text-black text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-                {cartCount}
-              </span>
-            )}
-          </div>
+           <div className="relative cursor-pointer" onClick={goToCart}>
+              <FaCartShopping className="text-2xl" />
+               {cartCount > 0 && (
+               <span className="absolute -top-2 -right-2 bg-yellow-400 text-black text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
+               {cartCount}
+             </span>
+              )}
+             </div>
         </div>
 
         {/* Mobile Toggle */}
@@ -231,7 +231,7 @@ const Navbar = () => {
               <div className="flex justify-center mb-8 border-b border-gray-200">
                 <button
                   onClick={() => setIsSignup(false)}
-                  className={`w-1/2 py-3 cursor-pointer font-semibold transition ${!isSignup ? "text-rose-600 border-b-4 border-rose-600" : "text-gray-500"}`}
+                  className={`w-1/2 py-3  cursor-pointer font-semibold transition ${!isSignup ? "text-rose-600 border-b-4 border-rose-600" : "text-gray-500"}`}
                 >
                   Login
                 </button>

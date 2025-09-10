@@ -9,6 +9,7 @@ import Contact from "./Pages/Contact";
 import LogIn from "./Component/LogInSignIn/LogIn";
 import SignIn from "./Component/LogInSignIn/SignIn";
 import Cart from "./Pages/Cart";
+import Payment from "./Pages/Payment";
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/sign-in" element={<SignIn/>} />
           <Route path="/cart" element={<Cart/>} />
+          <Route path="/payment" element={<Payment/>} />
         </Routes>
         <Footer />
  

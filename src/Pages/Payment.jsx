@@ -1,17 +1,16 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaCcMastercard, FaCcVisa, FaCcPaypal, FaCcAmex } from "react-icons/fa";
+import { useCart } from "../Pages/Context/CartContext";
 
 const Payment = () => {
+  const { cart } = useCart();
   const [selectedPayment, setSelectedPayment] = useState("mastercard");
   const [showPopup, setShowPopup] = useState(false);
 
-  const cartItems = [
-    { id: 1, name: "Luxury Chair", price: 249, quantity: 1 },
-    { id: 2, name: "Leather Sofa", price: 499, quantity: 2 },
-  ];
+  
 
-  const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const tax = subtotal * 0.1;
   const total = subtotal + tax;
 
@@ -24,12 +23,12 @@ const Payment = () => {
 
   const handlePayClick = (e) => {
     e.preventDefault();
-    setShowPopup(true); // Show confirmation popup
+    setShowPopup(true);
   };
 
-  const confirmPayment = () => {
+ const confirmPayment = () => {
     setShowPopup(false);
-    alert("Payment confirmed!"); // Replace with actual payment logic
+    alert(`Payment of $${total.toFixed(2)} confirmed!`);
   };
 
   const cancelPayment = () => setShowPopup(false);
@@ -53,7 +52,7 @@ const Payment = () => {
         >
           <h2 className="text-xl font-semibold text-gray-700 mb-4">Order Summary</h2>
           <div className="flex flex-col gap-3">
-            {cartItems.map((item) => (
+            {cart.map((item) => (
               <div key={item.id} className="flex justify-between text-gray-700">
                 <span>{item.name} x {item.quantity}</span>
                 <span>${(item.price * item.quantity).toFixed(2)}</span>

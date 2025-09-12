@@ -144,31 +144,31 @@ const Payment = () => {
       <AnimatePresence>
         {showPopup && (
           <motion.div
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="bg-white rounded-2xl p-8 w-96 text-center"
+              className="bg-zinc-800 rounded-2xl p-8 w-96 text-center"
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.8 }}
             >
-              <h2 className="text-xl font-bold mb-4 text-gray-800">Confirm Payment</h2>
-              <p className="text-gray-600 mb-4">
+              <h2 className="text-xl font-bold mb-4 text-white">Confirm Payment</h2>
+              <p className="text-white mb-4">
                 You are about to pay <span className="font-semibold">${total.toFixed(2)}</span> using <span className="font-semibold">{selectedPayment}</span>.
               </p>
               <div className="flex justify-center gap-4">
                 <button
                   onClick={confirmPayment}
-                  className="bg-rose-600 text-white px-6 py-2 rounded-lg hover:bg-rose-700 transition"
+                  className="bg-rose-600 text-white cursor-pointer px-6 py-2 rounded-lg hover:bg-rose-700 transition"
                 >
                   Confirm
                 </button>
                 <button
                   onClick={cancelPayment}
-                  className="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg hover:bg-gray-400 transition"
+                  className="bg-gray-300 text-gray-800 cursor-pointer px-6 py-2 rounded-lg hover:bg-gray-400 transition"
                 >
                   Cancel
                 </button>

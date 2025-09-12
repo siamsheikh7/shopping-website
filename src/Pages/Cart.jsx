@@ -70,11 +70,11 @@ const Cart = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <button onClick={() => decreaseQty(item.id)} className="p-2 bg-gray-100 rounded hover:bg-gray-200 transition">
+                <button onClick={() => decreaseQty(item.id)} className="p-2 bg-gray-100 rounded cursor-pointer hover:bg-gray-200 transition">
                   <FaMinus />
                 </button>
                 <span className="w-6 text-center text-gray-700">{item.quantity}</span>
-                <button onClick={() => increaseQty(item.id)} className="p-2 bg-gray-100 rounded hover:bg-gray-200 transition">
+                <button onClick={() => increaseQty(item.id)} className="p-2 bg-gray-100 cursor-pointer rounded hover:bg-gray-200 transition">
                   <FaPlus />
                 </button>
               </div>
@@ -93,7 +93,7 @@ const Cart = () => {
           <motion.div className="flex justify-end mt-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <button
               onClick={() => navigate("/payment")}
-              className="bg-rose-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-rose-700 transition"
+              className="bg-rose-600 text-white px-6 py-3 cursor-pointer rounded-lg font-semibold hover:bg-rose-700 transition"
             >
               Checkout (${totalPrice.toFixed(2)})
             </button>
@@ -105,29 +105,29 @@ const Cart = () => {
       <AnimatePresence>
         {popupItem && (
           <motion.div
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            className="fixed inset-0  bg-opacity-50 flex items-center justify-center z-50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="bg-white rounded-2xl p-8 w-96 text-center"
+              className="bg-zinc-800 rounded-2xl p-8 w-96 text-center"
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.8 }}
             >
-              <h2 className="text-xl font-bold mb-4 text-gray-800">Confirm Deletion</h2>
-              <p className="text-gray-600 mb-6">Are you sure you want to remove this item from your cart?</p>
+              <h2 className="text-xl font-bold mb-4 text-white">Confirm Deletion</h2>
+              <p className="text-white mb-6">Are you sure you want to remove this item from your cart?</p>
               <div className="flex justify-center gap-4">
                 <button
                   onClick={removeItem}
-                  className="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600 transition"
+                  className="bg-red-500 text-white cursor-pointer px-6 py-2 rounded-lg hover:bg-red-600 transition"
                 >
                   Yes
                 </button>
                 <button
                   onClick={cancelRemove}
-                  className="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg hover:bg-gray-400 transition"
+                  className="bg-gray-300 text-gray-800 px-6 py-2 cursor-pointer rounded-lg hover:bg-gray-400 transition"
                 >
                   Cancel
                 </button>

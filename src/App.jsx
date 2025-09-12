@@ -11,11 +11,15 @@ import SignIn from "./Component/LogInSignIn/SignIn";
 import Cart from "./Pages/Cart";
 import Payment from "./Pages/Payment";
 import SingleProductView from "./Pages/SingleProductView";
+import { CartProvider } from "./Pages/Context/CartContext";
+
 
 
 const App = () => {
   return (
     <BrowserRouter>
+    <CartProvider>
+     
      
         <Navbar />
         <Routes>
@@ -29,7 +33,7 @@ const App = () => {
           <Route path="/payment" element={<Payment/>} />
         </Routes>
         <Footer />
- 
+        </CartProvider>
     </BrowserRouter>
   );
 };

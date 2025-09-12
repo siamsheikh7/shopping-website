@@ -5,10 +5,11 @@ import { IoMdClose } from "react-icons/io";
 import { FaCartShopping } from "react-icons/fa6";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-
+import { useCart } from "../../Pages/Context/CartContext";
 import { products } from "../../assets/Products";
 
 const OurAllProducts = () => {
+  const { addToCart } = useCart();
   const [zoomImg, setZoomImg] = useState(null);
   const [availabilityFilter, setAvailabilityFilter] = useState([]);
   const [brandFilter, setBrandFilter] = useState([]);
@@ -25,7 +26,7 @@ const OurAllProducts = () => {
     }
   };
 
-  const addToCart = (product) => setCart([...cart, product]);
+ 
 
   let filteredProducts = products.filter(
     (p) =>
@@ -134,14 +135,7 @@ const OurAllProducts = () => {
 
             <div className="flex items-center gap-6">
               {/* Cart Icon */}
-              <div className="relative">
-                <FaCartShopping className="text-2xl text-gray-700" />
-                {cart.length > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                    {cart.length}
-                  </span>
-                )}
-              </div>
+              
 
               {/* Sort */}
               <div className="flex items-center gap-2">

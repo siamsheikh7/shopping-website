@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FaStar } from "react-icons/fa";
-import { useNavigate } from "react-router-dom"; // <-- Import useNavigate
+import { useNavigate } from "react-router-dom"; 
 import single_img_1 from '../assets/product-15.png';
 import single_img_2 from '../assets/product-16.png';
 import single_img_3 from '../assets/product-17.png';
@@ -10,25 +10,23 @@ import single_img_4 from '../assets/product-18.png';
 const SingleProductView = () => {
   const [activeTab, setActiveTab] = useState("reviews");
   const [mainImg, setMainImg] = useState(single_img_1);
-  const navigate = useNavigate(); // <-- Initialize navigate
+  const navigate = useNavigate(); 
 
   const subImages = [single_img_2, single_img_3, single_img_4];
-
-  // Navigate to Cart
   const goToCart = () => {
-    navigate("/cart"); // <-- Change route to cart
+    navigate("/cart"); 
   };
 
   return (
     <div className="pt-40 max-w-6xl mx-auto px-6">
-      {/* Product Card */}
+      
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
         className="grid md:grid-cols-2 gap-10 bg-white/70 backdrop-blur-xl rounded-2xl p-8 border border-gray-100"
       >
-        {/* Left - Product Gallery */}
+      
         <div>
           <motion.img
             key={mainImg}

@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import cart_img_1 from '../assets/product-15.png';
 import cart_img_2 from '../assets/product-16.png';
 
+
 const Cart = () => {
   const navigate = useNavigate();
   const [cartItems, setCartItems] = useState([

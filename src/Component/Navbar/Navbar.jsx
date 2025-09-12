@@ -6,6 +6,8 @@ import o_img from "../../assets/O-img.png";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../../Pages/Context/CartContext";
+
 
 const productsList = [
   "Luxury Chair",
@@ -18,6 +20,7 @@ const productsList = [
 ];
 
 const Navbar = () => {
+  const { cart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -32,7 +35,10 @@ const Navbar = () => {
 
   const goToCart = () => {
   navigate("/cart");
+  
+
   };
+  
 
   useEffect(() => {
     switch (location.pathname) {
@@ -57,9 +63,7 @@ const Navbar = () => {
     product.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const addToCart = () => {
-    setCartCount(cartCount + 1);
-  };
+
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
@@ -98,11 +102,11 @@ const Navbar = () => {
           <FaUser className="cursor-pointer" onClick={() => { setLoginOpen(true); setIsSignup(false); }} />
            <div className="relative cursor-pointer" onClick={goToCart}>
               <FaCartShopping className="text-2xl" />
-               {cartCount > 0 && (
-               <span className="absolute -top-2 -right-2 bg-yellow-400 text-black text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-               {cartCount}
-             </span>
-              )}
+               {cart.length > 0 && (
+            <span className="absolute -top-3 -right-3 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+            {cart.length}
+            </span>
+             )}
              </div>
         </div>
 
@@ -126,17 +130,16 @@ const Navbar = () => {
             <FaUser className="cursor-pointer" onClick={() => { setLoginOpen(true); setIsSignup(false); }} />
             <div className="relative cursor-pointer" onClick={goToCart}>
               <FaCartShopping className="text-2xl" />
-               {cartCount > 0 && (
-               <span className="absolute -top-2 -right-2 bg-yellow-400 text-black text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-               {cartCount}
+               {cart.length > 0 && (
+          <span className="absolute -top-2 -right-2 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+            {cart.length}
              </span>
-              )}
+            )}
              </div>
           </div>
         </div>
       )}
 
-      {/* Search Overlay */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div

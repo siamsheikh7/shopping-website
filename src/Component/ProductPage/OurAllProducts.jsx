@@ -2,13 +2,15 @@ import React, { useState } from "react";
 import { FaHeart, FaStar } from "react-icons/fa";
 import { MdOutlineZoomOutMap } from "react-icons/md";
 import { IoMdClose } from "react-icons/io";
-import { FaCartShopping } from "react-icons/fa6";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useCart } from "../../Pages/Context/CartContext";
 import { products } from "../../assets/Products";
+import { toast } from "react-hot-toast";
+
 
 const OurAllProducts = () => {
+  const { addToCarts } = useCart();
   const { addToCart } = useCart();
   const [zoomImg, setZoomImg] = useState(null);
   const [availabilityFilter, setAvailabilityFilter] = useState([]);
@@ -17,6 +19,23 @@ const OurAllProducts = () => {
   const [priceRange, setPriceRange] = useState([0, 20000]);
   const [sortBy, setSortBy] = useState("");
   const [cart, setCart] = useState([]);
+
+  const handleAddToCart = (product) => {
+  addToCart(product);
+  toast.success(`${product.name} added to cart!`, {
+    
+    position: 'top-center', // <-- Add this
+    style: {
+      background: '#f43f5e',
+      color: '#fff',
+      borderRadius: '12px',
+      padding: '12px 20px',
+      fontWeight: '500',
+      boxShadow: '0px 5px 15px rgba(0,0,0,0.2)',
+    },
+    duration: 2500,
+  });
+};
 
   const toggleFilter = (filterState, setFilterState, value) => {
     if (filterState.includes(value)) {
@@ -217,7 +236,7 @@ const OurAllProducts = () => {
                 </div>
                 <motion.button
                   className="mt-5 w-full"
-                  onClick={() => addToCart(product)}
+                  onClick={() => handleAddToCart(product)}
                   whileTap={{ scale: 0.95 }}
                 >
                   <span className="bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2.5 text-lg rounded-lg text-white transition-all duration-300 hover:scale-105 hover:to-rose-600 block text-center cursor-pointer">

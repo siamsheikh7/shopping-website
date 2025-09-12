@@ -2,45 +2,33 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlus, FaMinus, FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom"; 
-import cart_img_1 from '../assets/product-15.png';
-import cart_img_2 from '../assets/product-16.png';
+import { useCart } from "../Pages/Context/CartContext";
 
 
 const Cart = () => {
   const navigate = useNavigate();
-  const [cartItems, setCartItems] = useState([
-    { id: 1, name: "Luxury Chair", price: 249, mainImg: cart_img_1, quantity: 1 },
-    { id: 2, name: "Leather Sofa", price: 499, mainImg: cart_img_2, quantity: 2 },
-  ]);
+  const { cart, increaseQty, decreaseQty, removeFromCart } = useCart();
+ 
 
   const [popupItem, setPopupItem] = useState(null); // Track which item to delete
-
-  const increaseQty = (id) => {
-    setCartItems(prev =>
-      prev.map(item => (item.id === id ? { ...item, quantity: item.quantity + 1 } : item))
-    );
-  };
-
-  const decreaseQty = (id) => {
-    setCartItems(prev =>
-      prev.map(item =>
-        item.id === id && item.quantity > 1 ? { ...item, quantity: item.quantity - 1 } : item
-      )
-    );
-  };
+  const totalPrice = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+ 
 
   const confirmRemove = (id) => {
     setPopupItem(id); // Show popup
   };
 
   const removeItem = () => {
-    setCartItems(prev => prev.filter(item => item.id !== popupItem));
-    setPopupItem(null); // Close popup
-  };
+  removeFromCart(popupItem);
+  setPopupItem(null);
+};
 
   const cancelRemove = () => setPopupItem(null); // Cancel popup
 
-  const totalPrice = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+  
 
   return (
     <div className="pt-40 max-w-5xl mx-auto px-6">
@@ -52,18 +40,18 @@ const Cart = () => {
          Your Cart
       </motion.h1>
 
-      {cartItems.length === 0 ? (
+      {cart.length === 0 ? (
         <p className="text-gray-500">Your cart is empty.</p>
       ) : (
         <motion.div className="flex flex-col gap-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          {cartItems.map((item) => (
+          {cart.map((item) => (
             <motion.div
               key={item.id}
               className="flex items-center justify-between bg-white rounded-xl p-4 hover:shadow transition"
               whileHover={{ scale: 1.01 }}
             >
               <div className="flex items-center gap-4">
-                <img src={item.mainImg} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
+                <img src={item.img} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
                 <div>
                   <h2 className="font-semibold text-gray-800">{item.name}</h2>
                   <p className="text-gray-500">${item.price}</p>

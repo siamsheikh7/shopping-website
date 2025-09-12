@@ -104,7 +104,7 @@ const Navbar = () => {
               <FaCartShopping className="text-2xl" />
                {cart.length > 0 && (
             <span className="absolute -top-3 -right-3 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-            {cart.length}
+            {cart.reduce((sum, item) => sum + item.quantity, 0)}
             </span>
              )}
              </div>

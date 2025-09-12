@@ -3,11 +3,31 @@ import product from '../../assets/Product';
 import { FaHeart, FaStar } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa6";
 import { MdZoomOutMap } from "react-icons/md";
+import { useCart } from "../../Pages/Context/CartContext";
+import { toast } from "react-hot-toast";
 
 const Product = () => {
+  const { addToCart } = useCart();
   const categories = ["All", "Electronics", "T-Shirt", "Woman MakeUp", "Smart Watch"];
   const [activeTab, setActiveTab] = useState("All");
   const [zoomImg, setZoomImg] = useState(null); 
+
+  const handleAddToCart = (product) => {
+    addToCart(product);
+    toast.success(`${product.name} added to cart!`, {
+      
+      position: 'top-center', // <-- Add this
+      style: {
+        background: '#f43f5e',
+        color: '#fff',
+        borderRadius: '12px',
+        padding: '12px 20px',
+        fontWeight: '500',
+        boxShadow: '0px 5px 15px rgba(0,0,0,0.2)',
+      },
+      duration: 2500,
+    });
+  };
 
   const filteredProducts =
     activeTab === "All"
@@ -89,7 +109,11 @@ const Product = () => {
                 </div>
 
                 
-                <button className="mt-4 bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2 rounded-lg cursor-pointer text-white text-sm transition-all duration-300 hover:scale-105 hover:to-rose-600">
+                <button
+                 className="mt-4 bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2 rounded-lg cursor-pointer text-white text-sm transition-all duration-300 hover:scale-105 hover:to-rose-600"
+                 onClick={() => handleAddToCart(product)}
+                  whileTap={{ scale: 0.95 }}
+                 >
                   Add to Cart
                 </button>
               </div>

@@ -12,6 +12,7 @@ import Cart from "./Pages/Cart";
 import Payment from "./Pages/Payment";
 import SingleProductView from "./Pages/SingleProductView";
 import { CartProvider } from "./Pages/Context/CartContext";
+import { Toaster } from "react-hot-toast";
 
 
 
@@ -19,6 +20,26 @@ const App = () => {
   return (
     <BrowserRouter>
     <CartProvider>
+       <Toaster
+        position="top-right"
+        reverseOrder={false}
+        toastOptions={{
+          className: '',
+          style: {
+            background: '#f43f5e', // Rose-500 color
+            color: '#fff',
+            padding: '12px 20px',
+            borderRadius: '12px',
+            fontWeight: '500',
+            boxShadow: '0px 5px 15px rgba(0,0,0,0.2)',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#f43f5e',
+          },
+          duration: 3000, // auto-close after 3s
+        }}
+      />
      
      
         <Navbar />

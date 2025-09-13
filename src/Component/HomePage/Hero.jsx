@@ -3,8 +3,8 @@ import hero_img from '../../assets/hero.png';
 
 const Hero = () => {
   return (
-    <section className='bg-rose-50 pt-60 md:pt-20'>
-      <div className='max-w-6xl min-h-screen mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center gap-0 md:gap-0'>
+    <section className='bg-rose-50 pt-52 md:pt-20'>
+      <div className='max-w-6xl md:min-h-screen mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center gap-0 md:gap-0'>
         
         {/* Left Content */}
         <div className='flex-1 flex flex-col items-center md:items-start text-center md:text-left'>

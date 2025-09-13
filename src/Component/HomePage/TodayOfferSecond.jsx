@@ -36,31 +36,31 @@ const TodayOfferSecond = () => {
             320: { slidesPerView: 1, spaceBetween: 10 },
             480: { slidesPerView: 1.5, spaceBetween: 15 },
             640: { slidesPerView: 2, spaceBetween: 15 },
-            768: { slidesPerView: 2.5, spaceBetween: 20 },
-            1024: { slidesPerView: 3, spaceBetween: 20 },
+            768: { slidesPerView: 3, spaceBetween: 20 },
+            1024: { slidesPerView: 4, spaceBetween: 20 },
             1280: { slidesPerView: 4, spaceBetween: 20 },
           }}
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <div className="flex flex-col sm:flex-row bg-white rounded-2xl gap-4 sm:gap-5 shadow-md p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div className="flex  sm:flex-row bg-white rounded-2xl gap-4 sm:gap-5 shadow-md p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
                 <div className="overflow-hidden rounded-xl flex-shrink-0">
                   <img
                     src={product.img}
                     alt={product.name}
-                    className="w-full sm:w-24 h-24 sm:h-28 object-cover rounded-xl transition-transform duration-500 hover:scale-110"
+                    className="w-full sm:w-24 h-28 sm:h-28 object-cover rounded-xl transition-transform duration-500 hover:scale-110"
                   />
                 </div>
-                <div className="flex-1 text-center sm:text-left">
+                <div className="flex-1 text-left">
                   <h4 className="text-md sm:text-lg font-semibold text-gray-700">
                     {product.name}
                   </h4>
-                  <div className="flex justify-center sm:justify-start text-yellow-500 mt-1">
+                  <div className="flex justify-start text-yellow-500 mt-1">
                     {[...Array(5)].map((_, i) => (
                       <FaStar key={i} className="text-xs sm:text-sm"/>
                     ))}
                   </div>
-                  <div className="flex justify-center sm:justify-start items-center gap-2 mt-2">
+                  <div className="flex justify-start items-center gap-2 mt-2">
                     <h5 className="text-lg sm:text-xl font-bold text-rose-600">
                       {product.price}
                     </h5>

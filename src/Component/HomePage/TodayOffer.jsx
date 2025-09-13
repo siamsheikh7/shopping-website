@@ -89,12 +89,20 @@ const TodayOffer = () => {
           delay: 2500,
           disableOnInteraction: false,
         }}
-          loop          
+          loop 
+          breakpoints={{
+            320: { slidesPerView: 1, spaceBetween: 10 },
+            480: { slidesPerView: 1, spaceBetween: 15 },
+            640: { slidesPerView: 2, spaceBetween: 15 },
+            768: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 2, spaceBetween: 20 },
+            1280: { slidesPerView: 2, spaceBetween: 20 },
+          }}         
           className="pb-12"
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <div className=" flex group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="md:flex group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
                 {/* Product Image */}
                 <div className="relative overflow-hidden">
                   <img

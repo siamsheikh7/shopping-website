@@ -12,7 +12,6 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { useCart } from "../../Pages/Context/CartContext";
 import cartProducts from "../../assets/cartproducts";
 
-
 const ProductPageCategory = () => {
   const [zoomImg, setZoomImg] = useState(null);
   const { addToCart } = useCart();
@@ -20,25 +19,26 @@ const ProductPageCategory = () => {
   return (
     <section className="py-10 mt-15">
       <div className="max-w-6xl mx-auto px-6">
-        <div className=" flex justify-between">
-        <h5 className="text-2xl font-semibold mb-6 text-gray-800">
-          Our Top Selling This Week
-        </h5>
-        <div className="flex gap-2 items-center hover:scale-105 transition-all duration-300">
+        <div className="flex justify-between items-center">
+          <h5 className="text-lg md:text-2xl font-semibold mb-6 text-gray-800">
+            Our Top Selling This Week
+          </h5>
+          <div className="flex gap-2 text-[12px] md:text-xl items-center hover:scale-105 transition-all duration-300">
             <a href="#">See All products</a>
             <span><FaArrowRightLong /></span>
-
-        </div>
-        
+          </div>
         </div>
 
         <Swiper
-          modules={[ Autoplay]}
+          modules={[Autoplay]}
           spaceBetween={20}
-          slidesPerView={5}
-          
+          slidesPerView={5} // default for large screen
           autoplay={{ delay: 3000 }}
-          
+          breakpoints={{
+            0: { slidesPerView: 2 },   // mobile (0px+)
+            640: { slidesPerView: 3 }, // small tablets
+            1024: { slidesPerView: 5 } // large screen (your original design)
+          }}
         >
           {cartProducts.map((product) => (
             <SwiperSlide key={product.id}>
@@ -67,29 +67,23 @@ const ProductPageCategory = () => {
                   {[...Array(5)].map((_, i) => (
                     <FaStar key={i} />
                   ))}
-                  
                 </div>
-                <p className="text-gray-500 items-center justify-center text-center text-sm ml-2">
-                    ({product.reviews} reviews)
-                  </p>
+                <p className="text-gray-500 text-center text-sm ml-2">
+                  ({product.reviews} reviews)
+                </p>
 
                 <div className="flex items-center justify-center gap-3 mt-2">
-                  <h5 className="text-lg font-bold text-rose-600">
-                    ${product.price}
-                  </h5>
-                  <h6 className="line-through text-gray-400">
-                    ${product.oldPrice}
-                  </h6>
+                  <h5 className="text-lg font-bold text-rose-600">${product.price}</h5>
+                  <h6 className="line-through text-gray-400">${product.oldPrice}</h6>
                 </div>
 
                 <button
-                 className="mt-5 w-full"
-                 onClick={() => addToCart(product)}
-                 whileTap={{ scale: 0.95 }}                 
-                 >
+                  className="mt-5 w-full"
+                  onClick={() => addToCart(product)}
+                >
                   <a
                     href="#"
-                    className="bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2.5 text-lg rounded-lg text-white items-center transition-all duration-300 hover:scale-105 hover:to-rose-600 block text-center"
+                    className="bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2.5 text-lg rounded-lg text-white block text-center hover:scale-105 hover:to-rose-600 transition-all duration-300"
                   >
                     Add Cart
                   </a>

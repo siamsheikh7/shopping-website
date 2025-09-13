@@ -9,7 +9,7 @@ const ProductPageHero = () => {
       style={{ backgroundImage: `url(${background_img})` }}
     >
       <div className="bg-black/40 w-full h-full flex flex-col items-center justify-center px-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">
+        <h1 className="text-3xl md:text-4xl mt-20 font-bold text-white">
           Luxury Memory Foam Office Chair
         </h1>
         <p className="mt-5 text-white max-w-2xl">

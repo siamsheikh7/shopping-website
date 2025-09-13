@@ -7,7 +7,7 @@ const AboutPageHero = () => {
       className="w-full h-[500px] bg-center bg-cover flex items-center justify-center text-center"
       style={{ backgroundImage: `url(${background_img})` }}
     >
-      <div className="bg-black/40 w-full h-full flex flex-col items-center justify-center px-6">
+      <div className="bg-black/40 w-full h-full flex flex-col mt-15 md:10 items-center justify-center px-10">
         <h1 className="text-3xl md:text-4xl font-bold text-white">
           Where Shopping Meets Style and Savings
         </h1>

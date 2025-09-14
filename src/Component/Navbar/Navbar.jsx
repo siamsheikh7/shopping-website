@@ -33,13 +33,17 @@ const Navbar = () => {
   useEffect(() => {
     switch (location.pathname) {
       case "/":
-        setBgColor("bg-rose-500"); break;
+        setBgColor("bg-rose-500");
+        break;
       case "/products":
-        setBgColor("bg-rose-700"); break;
+        setBgColor("bg-rose-700");
+        break;
       case "/about":
-        setBgColor("bg-rose-600"); break;
+        setBgColor("bg-rose-600");
+        break;
       case "/contact":
-        setBgColor("bg-rose-800"); break;
+        setBgColor("bg-rose-800");
+        break;
       default:
         setBgColor("bg-rose-500");
     }
@@ -47,7 +51,6 @@ const Navbar = () => {
 
   const goToCart = () => navigate("/cart");
 
-  // Memoize filtered products for performance
   const filteredProducts = useMemo(() => {
     if (!searchQuery) return [];
     return productsList.filter((p) =>
@@ -60,36 +63,57 @@ const Navbar = () => {
     if (file) setProfilePreview(URL.createObjectURL(file));
   };
 
+  // Scroll to top on navigation
+  const handleNavClick = (path) => {
+    navigate(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setIsOpen(false); // close mobile menu
+  };
+
   return (
-    <nav className={`fixed top-0 left-0 w-full text-white shadow-md z-50 ${bgColor} transition-colors duration-500`}>
+    <nav
+      className={`fixed top-0 left-0 w-full text-white shadow-md z-50 ${bgColor} transition-colors duration-500`}
+    >
       <div className="max-w-7xl mx-auto px-6 md:px-10 h-[14vh] flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center text-3xl font-semibold">
+        <div
+          onClick={() => handleNavClick("/")}
+          className="flex items-center text-3xl font-semibold cursor-pointer"
+        >
           Sh
           <span className="mx-1">
             <img className="w-7 h-7" src={o_img} alt="logo" loading="lazy" />
           </span>
           pping
-        </Link>
+        </div>
 
         {/* Menu */}
         <ul className="hidden md:flex items-center gap-x-10">
           {["/", "/products", "/about", "/contact"].map((path, idx) => (
             <li key={idx}>
-              <Link
-                to={path}
+              <button
                 className="font-semibold hover:text-zinc-200"
+                onClick={() => handleNavClick(path)}
               >
                 {["Home", "Products", "About", "Contact"][idx]}
-              </Link>
+              </button>
             </li>
           ))}
         </ul>
 
         {/* Icons */}
         <div className="hidden md:flex items-center gap-4 text-xl relative">
-          <IoSearch className="cursor-pointer" onClick={() => setSearchOpen(true)} />
-          <FaUser className="cursor-pointer" onClick={() => { setLoginOpen(true); setIsSignup(false); }} />
+          <IoSearch
+            className="cursor-pointer"
+            onClick={() => setSearchOpen(true)}
+          />
+          <FaUser
+            className="cursor-pointer"
+            onClick={() => {
+              setLoginOpen(true);
+              setIsSignup(false);
+            }}
+          />
           <div className="relative cursor-pointer" onClick={goToCart}>
             <FaCartShopping className="text-2xl" />
             {cart.length > 0 && (
@@ -118,7 +142,15 @@ const Navbar = () => {
             className="md:hidden w-full px-6 py-4 flex flex-col gap-4 shadow-lg overflow-hidden"
           >
             {["Home", "Products", "About", "Contact"].map((name, idx) => (
-              <Link key={idx} to={["/", "/products", "/about", "/contact"][idx]} className="font-semibold text-white hover:text-zinc-200">{name}</Link>
+              <button
+                key={idx}
+                className="font-semibold text-white hover:text-zinc-200 text-left"
+                onClick={() =>
+                  handleNavClick(["/", "/products", "/about", "/contact"][idx])
+                }
+              >
+                {name}
+              </button>
             ))}
           </motion.div>
         )}
@@ -140,7 +172,10 @@ const Navbar = () => {
               exit={{ scale: 0.95, opacity: 0 }}
             >
               <button
-                onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
+                onClick={() => {
+                  setSearchOpen(false);
+                  setSearchQuery("");
+                }}
                 className="absolute -top-12 right-0 text-white text-3xl cursor-pointer"
               >
                 <IoClose />
@@ -157,13 +192,22 @@ const Navbar = () => {
 
               <div className="mt-6 bg-white rounded-2xl overflow-hidden shadow-xl">
                 {searchQuery ? (
-                  filteredProducts.length > 0 ? filteredProducts.map((p, idx) => (
-                    <div key={idx} className="px-6 py-3 border-b border-gray-200 cursor-pointer hover:bg-rose-100 hover:scale-[1.02] transition-transform">{p}</div>
-                  )) : (
+                  filteredProducts.length > 0 ? (
+                    filteredProducts.map((p, idx) => (
+                      <div
+                        key={idx}
+                        className="px-6 py-3 border-b border-gray-200 cursor-pointer hover:bg-rose-100 hover:scale-[1.02] transition-transform"
+                      >
+                        {p}
+                      </div>
+                    ))
+                  ) : (
                     <div className="px-6 py-3 text-gray-800">No products found.</div>
                   )
                 ) : (
-                  <div className="px-6 py-3 text-gray-800">Start typing to search...</div>
+                  <div className="px-6 py-3 text-gray-800">
+                    Start typing to search...
+                  </div>
                 )}
               </div>
             </motion.div>

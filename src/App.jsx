@@ -4,13 +4,13 @@ import Navbar from "./Component/Navbar/Navbar";
 import Footer from "./Component/Footer/Footer";
 import { CartProvider } from "./Pages/Context/CartContext";
 import { Toaster } from "react-hot-toast";
+import ScrollToTop from "./Component/CardPage/scroll";
 
 const Home = lazy(() => import("./Pages/Home"));
 const Products = lazy(() => import("./Pages/Products"));
 const About = lazy(() => import("./Pages/About"));
 const Contact = lazy(() => import("./Pages/Contact"));
-const LogIn = lazy(() => import("./Component/LogInSignIn/LogIn"));
-const SignIn = lazy(() => import("./Component/LogInSignIn/SignIn"));
+
 const Cart = lazy(() => import("./Pages/Cart"));
 const Payment = lazy(() => import("./Pages/Payment"));
 const SingleProductView = lazy(() => import("./Pages/SingleProductView"));
@@ -50,13 +50,14 @@ const App = () => {
             <Route path="/product/:id" element={<SingleProductView />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/sign-in" element={<SignIn />} />
+            
             <Route path="/cart" element={<Cart />} />
             <Route path="/payment" element={<Payment />} />
           </Routes>
         </Suspense>
 
         <Footer />
+        <ScrollToTop/>
       </CartProvider>
     </BrowserRouter>
   );

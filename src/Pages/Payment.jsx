@@ -13,26 +13,26 @@ const OrderSummary = memo(({ cart, subtotal, tax, total }) => (
   <motion.div
     initial={{ opacity: 0, x: -20 }}
     animate={{ opacity: 1, x: 0 }}
-    className="flex-1 bg-white h-[300px] rounded-2xl shadow-lg p-6"
+    className="flex-1 bg-white rounded-2xl shadow-lg p-8 md:p-10"
   >
-    <h2 className="text-xl font-semibold text-gray-700 mb-4">Order Summary</h2>
-    <div className="flex flex-col gap-3">
+    <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6 border-b-2 border-rose-500 pb-3">Order Summary</h2>
+    <div className="flex flex-col gap-4">
       {cart.map((item) => (
-        <div key={item.id} className="flex justify-between text-gray-700">
+        <div key={item.id} className="flex justify-between text-gray-700 text-base md:text-lg">
           <span>{item.name} x {item.quantity}</span>
           <span>${(item.price * item.quantity).toFixed(2)}</span>
         </div>
       ))}
     </div>
-    <div className="border-t border-gray-200 mt-4 pt-3 flex justify-between font-semibold text-gray-800">
+    <div className="border-t border-gray-200 mt-6 pt-4 flex justify-between font-semibold text-gray-800 text-lg md:text-xl">
       <span>Subtotal:</span>
       <span>${subtotal.toFixed(2)}</span>
     </div>
-    <div className="flex justify-between text-gray-600 mt-1">
+    <div className="flex justify-between text-gray-600 mt-2 text-base md:text-lg">
       <span>Tax (10%):</span>
       <span>${tax.toFixed(2)}</span>
     </div>
-    <div className="border-t border-gray-200 mt-3 pt-3 flex justify-between font-bold text-gray-900 text-lg">
+    <div className="border-t border-gray-200 mt-4 pt-4 flex justify-between font-bold text-gray-900 text-xl md:text-2xl">
       <span>Total:</span>
       <span>${total.toFixed(2)}</span>
     </div>

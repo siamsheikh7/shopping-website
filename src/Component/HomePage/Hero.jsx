@@ -3,18 +3,18 @@ import hero_img from '../../assets/hero.png';
 
 const Hero = () => {
   return (
-    <section className='bg-rose-50 pt-52 md:pt-20'>
-      <div className='max-w-6xl md:min-h-screen mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center gap-0 md:gap-0'>
+    <section className='bg-rose-50 py-20 md:py-20'>
+      <div className='max-w-6xl md:min-h-screen mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center gap-8 md:gap-0'>
         
         {/* Left Content */}
         <div className='flex-1 flex flex-col items-center md:items-start text-center md:text-left'>
-          <p className='px-3 py-1 rounded-2xl bg-rose-300 text-zinc-800 text-sm sm:text-base'>
+          <p className='px-4 py-2 rounded-full bg-rose-300 text-zinc-800 text-base sm:text-lg'>
             Your Best Products...
           </p>
-          <h1 className='text-3xl sm:text-4xl md:text-5xl mt-5 font-semibold tracking-wide text-zinc-800 leading-snug sm:leading-snug md:leading-tight'>
+          <h1 className='text-2xl sm:text-3xl md:text-5xl mt-6 font-bold tracking-tight text-zinc-800 leading-tight'>
             Find Everything You <br className='hidden sm:block'/> Need Online with <br className='hidden sm:block'/> Quality
           </h1>
-          <p className='text-zinc-600 mt-4 sm:mt-6 text-sm sm:text-base md:text-base max-w-md sm:max-w-lg md:max-w-xl'>
+          <p className='text-zinc-600 mt-5 sm:mt-7 text-base sm:text-lg md:text-xl max-w-md sm:max-w-lg md:max-w-xl'>
             Discover a seamless online shopping experience with trendy fashion, electronics, groceries, and lifestyle products. Enjoy unbeatable prices, secure payments.
           </p>
           <button className='mt-5'>

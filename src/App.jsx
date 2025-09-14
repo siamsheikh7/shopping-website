@@ -10,7 +10,6 @@ const Home = lazy(() => import("./Pages/Home"));
 const Products = lazy(() => import("./Pages/Products"));
 const About = lazy(() => import("./Pages/About"));
 const Contact = lazy(() => import("./Pages/Contact"));
-
 const Cart = lazy(() => import("./Pages/Cart"));
 const Payment = lazy(() => import("./Pages/Payment"));
 const SingleProductView = lazy(() => import("./Pages/SingleProductView"));

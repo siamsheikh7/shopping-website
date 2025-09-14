@@ -40,7 +40,7 @@ const Test = () => {
             640: { slidesPerView: 3, spaceBetween: 15 },
             768: { slidesPerView: 3, spaceBetween: 20 },
             1024: { slidesPerView: 4, spaceBetween: 20 },
-            1280: { slidesPerView: 6, spaceBetween: 20 },
+            1280: { slidesPerView: 4, spaceBetween: 20 },
           }}
         >
           {products.map((product) => (

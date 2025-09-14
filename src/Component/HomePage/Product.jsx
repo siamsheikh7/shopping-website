@@ -59,11 +59,11 @@ const ProductComponent = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-10">
           {filteredProducts.slice(0, 8).map((product) => (
             <div
               key={product.id}
-              className="relative group bg-white rounded-xl shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-lg"
+              className="relative group bg-white rounded-xl shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-lg min-w-[250px] min-h-[350px] flex flex-col"
             >
               <div className="absolute top-2 left-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
                 <button className="bg-white cursor-pointer p-2 rounded-full shadow hover:bg-rose-50 transition-all duration-300">
@@ -84,9 +84,9 @@ const ProductComponent = () => {
                 src={product.img}
                 alt={product.name}
                 loading="lazy" // lazy loading applied
-                className="w-full h-48 object-cover"
+                className="w-full h-48 object-cover flex-shrink-0"
               />
-              <div className="p-4 text-center">
+              <div className="p-4 text-center flex-grow flex flex-col justify-between">
                 <h3 className="text-lg font-semibold">{product.name}</h3>
 
                 <div className="flex justify-center items-center gap-1 mt-2">

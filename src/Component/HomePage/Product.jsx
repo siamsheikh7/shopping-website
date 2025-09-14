@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import product from '../../assets/Product';
 import { FaHeart, FaStar } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa6";
@@ -6,17 +6,16 @@ import { MdZoomOutMap } from "react-icons/md";
 import { useCart } from "../../Pages/Context/CartContext";
 import { toast } from "react-hot-toast";
 
-const Product = () => {
+const ProductComponent = () => {
   const { addToCart } = useCart();
   const categories = ["All", "Electronics", "T-Shirt", "Woman MakeUp", "Smart Watch"];
   const [activeTab, setActiveTab] = useState("All");
-  const [zoomImg, setZoomImg] = useState(null); 
+  const [zoomImg, setZoomImg] = useState(null);
 
   const handleAddToCart = (product) => {
     addToCart(product);
     toast.success(`${product.name} added to cart!`, {
-      
-      position: 'top-center', // <-- Add this
+      position: 'top-center',
       style: {
         background: '#f43f5e',
         color: '#fff',
@@ -84,12 +83,12 @@ const Product = () => {
               <img
                 src={product.img}
                 alt={product.name}
+                loading="lazy" // lazy loading applied
                 className="w-full h-48 object-cover"
               />
               <div className="p-4 text-center">
                 <h3 className="text-lg font-semibold">{product.name}</h3>
 
-            
                 <div className="flex justify-center items-center gap-1 mt-2">
                   {Array.from({ length: 5 }, (_, index) => (
                     <FaStar
@@ -102,18 +101,15 @@ const Product = () => {
                   <span className="text-gray-500 ml-2">({product.views} views)</span>
                 </div>
 
-           
                 <div className="flex justify-center gap-2 mt-2">
                   <span className="text-rose-600 font-bold">{product.price}</span>
                   <span className="line-through text-gray-400">{product.oldPrice}</span>
                 </div>
 
-                
                 <button
-                 className="mt-4 bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2 rounded-lg cursor-pointer text-white text-sm transition-all duration-300 hover:scale-105 hover:to-rose-600"
-                 onClick={() => handleAddToCart(product)}
-                  whileTap={{ scale: 0.95 }}
-                 >
+                  className="mt-4 bg-gradient-to-b from-rose-400 to-rose-500 px-4 py-2 rounded-lg cursor-pointer text-white text-sm transition-all duration-300 hover:scale-105 hover:to-rose-600"
+                  onClick={() => handleAddToCart(product)}
+                >
                   Add to Cart
                 </button>
               </div>
@@ -122,7 +118,6 @@ const Product = () => {
         </div>
       </div>
 
-   
       {zoomImg && (
         <div
           className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
@@ -131,6 +126,7 @@ const Product = () => {
           <img
             src={zoomImg}
             alt="Zoom"
+            loading="lazy" // lazy loading applied
             className="max-w-[90%] max-h-[90%] rounded-lg shadow-lg"
           />
         </div>
@@ -139,4 +135,4 @@ const Product = () => {
   );
 };
 
-export default Product;
+export default memo(ProductComponent);

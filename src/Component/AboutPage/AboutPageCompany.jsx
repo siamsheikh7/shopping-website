@@ -57,6 +57,7 @@ export default function AboutPageCompany() {
           Follow the simple steps that take you from shopping to satisfaction.
         </p>
 
+        {/* Lazy-render motion container for better performance */}
         <motion.div
           variants={container}
           initial="hidden"
@@ -64,7 +65,7 @@ export default function AboutPageCompany() {
           viewport={{ once: true, amount: 0.2 }}
           className="mt-12 relative"
         >
-          {/* vertical line connector */}
+          {/* Vertical line connector */}
           <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-rose-300 to-rose-500"></div>
 
           <div className="space-y-12">

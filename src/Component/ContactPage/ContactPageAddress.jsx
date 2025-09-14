@@ -24,22 +24,20 @@ const ContactPageAddress = () => {
   return (
     <section className="py-24 bg-gradient-to-b from-rose-50 to-white">
       <div className="max-w-5xl mx-auto px-6 text-center">
-     
-
         <div className="grid md:grid-cols-3 gap-10">
           {contactInfo.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 60 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: index * 0.3 }}
+              transition={{ duration: 0.3 }} // Faster animation
               className="relative bg-gradient-to-r from-rose-50 to-rose-100 p-8 rounded-3xl shadow-xl flex flex-col items-center text-center hover:scale-105 transition-transform"
             >
-              {/* Floating Icon Circle */}
+              {/* Floating Icon Circle - simplified animation */}
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatType: "loop" }}
+                animate={{ y: [0, -5, 0] }} // smaller movement
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                 className="bg-white/30 rounded-full w-20 h-20 flex items-center justify-center text-rose-600 text-4xl mb-6 shadow-md"
               >
                 {item.icon}
@@ -48,9 +46,9 @@ const ContactPageAddress = () => {
               <h3 className="text-xl font-semibold text-gray-800 mb-2">{item.title}</h3>
               <p className="text-gray-700">{item.details}</p>
 
-              {/* Decorative circles */}
-              <div className="absolute -top-6 -left-6 w-10 h-10 bg-white/20 rounded-full blur-xl"></div>
-              <div className="absolute -bottom-6 -right-6 w-12 h-12 bg-white/20 rounded-full blur-2xl"></div>
+              {/* Decorative circles - keep minimal blur for performance */}
+              <div className="absolute -top-6 -left-6 w-10 h-10 bg-white/20 rounded-full blur-md"></div>
+              <div className="absolute -bottom-6 -right-6 w-12 h-12 bg-white/20 rounded-full blur-md"></div>
             </motion.div>
           ))}
         </div>

@@ -1,10 +1,8 @@
-import React from "react";
+import React, { memo } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 import brand_img_1 from "../../assets/Brand_1.png";
 import brand_img_2 from "../../assets/Brand_2.png";
@@ -35,6 +33,7 @@ const OurBrand = () => {
     <section className="border-y-2 mt-20 border-gray-200 py-10 bg-rose-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
+          
           {/* Left Title */}
           <div className="w-full md:w-1/4 text-center md:text-left">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
@@ -68,6 +67,7 @@ const OurBrand = () => {
                     <img
                       src={brand}
                       alt={`Brand ${index + 1}`}
+                      loading="lazy" // lazy loading applied
                       className="w-16 sm:w-20 h-16 sm:h-20 object-contain hover:scale-110 transition-transform duration-300"
                     />
                   </div>
@@ -81,4 +81,4 @@ const OurBrand = () => {
   );
 };
 
-export default OurBrand;
+export default memo(OurBrand); // memo to prevent unnecessary re-renders

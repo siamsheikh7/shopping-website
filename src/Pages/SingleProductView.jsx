@@ -1,12 +1,59 @@
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import { motion } from "framer-motion";
 import { FaStar } from "react-icons/fa";
 import { useNavigate, useParams } from "react-router-dom";
-import single_img_1 from "../assets/product-15.png";
-import single_img_2 from "../assets/product-16.png";
-import single_img_3 from "../assets/product-17.png";
-import single_img_4 from "../assets/product-18.png";
 import { products } from "../assets/Products";
+
+// Memoized Review Card
+const ReviewCard = memo(({ review, index }) => (
+  <motion.div
+    key={index}
+    whileHover={{ scale: 1.02 }}
+    className="bg-white p-4 sm:p-6 rounded-2xl border border-gray-100 flex flex-col sm:flex-row sm:items-start gap-4"
+  >
+    <div className="flex-shrink-0">
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg sm:text-xl">
+        {`U${index + 1}`}
+      </div>
+    </div>
+    <div className="flex-1 text-center sm:text-left">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+        <h5 className="font-semibold text-gray-800">
+          {index === 0
+            ? "Alice Johnson"
+            : index === 1
+            ? "Michael Lee"
+            : "Sophia Smith"}
+        </h5>
+        <span className="text-xs sm:text-sm text-gray-400">
+          {index === 0
+            ? "Sep 5, 2025"
+            : index === 1
+            ? "Aug 20, 2025"
+            : "Jul 15, 2025"}
+        </span>
+      </div>
+      <div className="flex justify-center sm:justify-start mb-3">
+        {Array.from({ length: 5 }).map((_, idx) => (
+          <FaStar
+            key={idx}
+            className={
+              idx < (index === 1 ? 4 : 5) ? "text-yellow-400" : "text-gray-300"
+            }
+            size={16}
+          />
+        ))}
+      </div>
+      <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+        {index === 0
+          ? "Absolutely love this chair! Super comfy, stylish, and perfect for long hours."
+          : index === 1
+          ? "Amazing build quality and very durable. Worth every cent!"
+          : "Best chair for working or gaming. Highly recommended for everyone!"}
+      </p>
+    </div>
+  </motion.div>
+));
 
 const SingleProductView = () => {
   const { id } = useParams();
@@ -23,7 +70,6 @@ const SingleProductView = () => {
     );
   }
 
-  const subImages = [single_img_2, single_img_3, single_img_4];
   const goToCart = () => navigate("/cart");
 
   return (
@@ -34,18 +80,18 @@ const SingleProductView = () => {
         transition={{ duration: 0.7 }}
         className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 bg-white/70 backdrop-blur-xl rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-100"
       >
-        
+        {/* Left - Images */}
         <div className="flex flex-col items-center">
           <motion.img
             key={mainImg}
             src={mainImg}
             alt="Main Product"
+            loading="lazy"
             className="w-full max-w-md h-64 sm:h-80 object-cover rounded-2xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           />
-
           {product.subImages && product.subImages.length > 0 && (
             <div className="flex flex-wrap justify-center gap-3 mt-5">
               {product.subImages.map((img, idx) => (
@@ -53,6 +99,7 @@ const SingleProductView = () => {
                   key={idx}
                   src={img}
                   alt={`Sub ${idx}`}
+                  loading="lazy"
                   className={`w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl cursor-pointer border-2 ${
                     mainImg === img ? "border-rose-500" : "border-gray-200"
                   }`}
@@ -69,8 +116,6 @@ const SingleProductView = () => {
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
             {product.name}
           </h2>
-
-          {/* Price */}
           <div className="flex flex-wrap justify-center md:justify-start items-center gap-3 mb-5">
             <span className="text-2xl sm:text-3xl text-rose-600 font-extrabold">
               ${product.price}
@@ -79,8 +124,6 @@ const SingleProductView = () => {
               ${product.oldPrice}
             </span>
           </div>
-
-          {/* Rating */}
           <div className="flex justify-center md:justify-start items-center mb-3">
             {[...Array(5)].map((_, idx) => (
               <FaStar
@@ -93,16 +136,9 @@ const SingleProductView = () => {
               ({product.reviews} Reviews)
             </span>
           </div>
-
-          {/* Description */}
           <p className="text-gray-600 mb-6 leading-relaxed text-sm sm:text-base">
-            This premium memory foam chair blends luxury with comfort. Ideal for
-            gaming, office work, or cozy home setups. Built to last with an
-            ergonomic design.
             {product.description}
           </p>
-
-          {/* Order Button */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -116,14 +152,11 @@ const SingleProductView = () => {
 
       {/* Tabs Section */}
       <div className="mt-10 sm:mt-12">
-        {/* Tabs */}
         <div className="flex flex-wrap gap-6 justify-center md:justify-start border-b border-gray-200 pb-3">
           <button
             onClick={() => setActiveTab("reviews")}
             className={`pb-2 text-lg font-medium relative ${
-              activeTab === "reviews"
-                ? "text-rose-600 font-bold"
-                : "text-gray-600"
+              activeTab === "reviews" ? "text-rose-600 font-bold" : "text-gray-600"
             }`}
           >
             Reviews
@@ -138,9 +171,7 @@ const SingleProductView = () => {
           <button
             onClick={() => setActiveTab("description")}
             className={`pb-2 text-lg font-medium relative ${
-              activeTab === "description"
-                ? "text-rose-600 font-bold"
-                : "text-gray-600"
+              activeTab === "description" ? "text-rose-600 font-bold" : "text-gray-600"
             }`}
           >
             Description
@@ -154,69 +185,11 @@ const SingleProductView = () => {
         </div>
 
         {/* Tab Content */}
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mt-6"
-        >
+        <div className="mt-6">
           {activeTab === "reviews" ? (
             <div className="space-y-6">
-              {[1, 2, 3].map((review) => (
-                <motion.div
-                  key={review}
-                  whileHover={{ scale: 1.02 }}
-                  className="bg-white p-4 sm:p-6 rounded-2xl border border-gray-100 flex flex-col sm:flex-row sm:items-start gap-4"
-                >
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg sm:text-xl">
-                      {`U${review}`}
-                    </div>
-                  </div>
-
-                  <div className="flex-1 text-center sm:text-left">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                      <h5 className="font-semibold text-gray-800">
-                        {review === 1
-                          ? "Alice Johnson"
-                          : review === 2
-                          ? "Michael Lee"
-                          : "Sophia Smith"}
-                      </h5>
-                      <span className="text-xs sm:text-sm text-gray-400">
-                        {review === 1
-                          ? "Sep 5, 2025"
-                          : review === 2
-                          ? "Aug 20, 2025"
-                          : "Jul 15, 2025"}
-                      </span>
-                    </div>
-
-                    {/* Review Rating */}
-                    <div className="flex justify-center sm:justify-start mb-3">
-                      {Array.from({ length: 5 }).map((_, idx) => (
-                        <FaStar
-                          key={idx}
-                          className={
-                            idx < (review === 2 ? 4 : 5)
-                              ? "text-yellow-400"
-                              : "text-gray-300"
-                          }
-                          size={16}
-                        />
-                      ))}
-                    </div>
-
-                    <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-                      {review === 1
-                        ? "Absolutely love this chair! Super comfy, stylish, and perfect for long hours."
-                        : review === 2
-                        ? "Amazing build quality and very durable. Worth every cent!"
-                        : "Best chair for working or gaming. Highly recommended for everyone!"}
-                    </p>
-                  </div>
-                </motion.div>
+              {[0, 1, 2].map((index) => (
+                <ReviewCard key={index} review={index} index={index} />
               ))}
             </div>
           ) : (
@@ -232,7 +205,7 @@ const SingleProductView = () => {
               </p>
             </div>
           )}
-        </motion.div>
+        </div>
       </div>
     </div>
   );

@@ -43,10 +43,12 @@ export default function AboutPageInfo() {
                 className="group absolute left-0 top-8 w-3/4 rotate-[-4deg] rounded-2xl border border-rose-100 bg-white p-4 shadow-xl shadow-rose-100/60 backdrop-blur transition-transform duration-300 hover:-rotate-1 hover:scale-[1.02] md:w-[68%]"
               >
                 <div className="overflow-hidden rounded-xl">
-                  <img src={about_img_1}
+                  <img
+                    src={about_img_1}
                     alt="Featured product 1"
                     className="h-64 w-full object-contain md:h-80"
-                    loading="lazy"
+                    loading="lazy"        // ✅ lazy loading
+                    decoding="async"      // ✅ async decoding
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs text-rose-700/80">
@@ -68,7 +70,8 @@ export default function AboutPageInfo() {
                     src={about_img_2}
                     alt="Featured product 2"
                     className="h-64 w-full object-contain md:h-80"
-                    loading="lazy"
+                    loading="lazy"        // ✅ lazy loading
+                    decoding="async"      // ✅ async decoding
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs text-rose-700/80">

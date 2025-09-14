@@ -5,14 +5,10 @@ import { motion } from "framer-motion";
 const ContactPageHero = () => {
   const location = useLocation();
 
-  // Determine previous page for breadcrumb
   const getPreviousPage = () => {
-    
-    const state = location.state; // if navigation passes state
-    if (state && state.from) {
-      return state.from; // e.g., "Products" or "Home"
-    }
-    return "Home"; // default
+    const state = location.state;
+    if (state && state.from) return state.from;
+    return "Home";
   };
 
   const previousPage = getPreviousPage();
@@ -24,9 +20,9 @@ const ContactPageHero = () => {
       <div className="max-w-6xl mx-auto px-6 relative z-10 text-center">
         {/* Breadcrumb */}
         <motion.p
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.4 }}
           className="text-sm text-white/80 mb-4 tracking-wider"
         >
           {previousPage} / Contact
@@ -34,9 +30,9 @@ const ContactPageHero = () => {
 
         {/* Header */}
         <motion.h1
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: 0.5 }}
           className="text-5xl md:text-6xl font-bold text-white mb-6"
         >
           Get in Touch with Us
@@ -44,9 +40,9 @@ const ContactPageHero = () => {
 
         {/* Description */}
         <motion.p
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
+          transition={{ duration: 0.5 }}
           className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto"
         >
           We would love to hear from you! Whether you have questions, feedback, or want to collaborate, our team is ready to respond promptly.
@@ -55,17 +51,17 @@ const ContactPageHero = () => {
 
       {/* Decorative shapes */}
       <motion.div
-        initial={{ opacity: 0, scale: 0 }}
+        initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 0.2, scale: 1 }}
-        transition={{ duration: 1 }}
-        className="absolute top-0 left-0 w-72 h-72 bg-white/20 rounded-full blur-3xl"
-      ></motion.div>
+        transition={{ duration: 0.5 }}
+        className="absolute top-0 left-0 w-72 h-72 bg-white/20 rounded-full blur-xl"
+      />
       <motion.div
-        initial={{ opacity: 0, scale: 0 }}
+        initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 0.2, scale: 1 }}
-        transition={{ duration: 1, delay: 0.5 }}
-        className="absolute bottom-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-3xl"
-      ></motion.div>
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="absolute bottom-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-xl"
+      />
     </section>
   );
 };

@@ -7,10 +7,10 @@ const ContactPageLocation = () => {
       <div className="max-w-6xl mx-auto px-6 md:flex md:gap-12 items-start">
         {/* Left side: Form */}
         <motion.div
-          initial={{ opacity: 0, x: -100 }}
+          initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.5 }}
           className="bg-white p-10 rounded-3xl shadow-xl flex-1"
         >
           <h2 className="text-2xl font-bold text-rose-600 mb-6">
@@ -28,7 +28,6 @@ const ContactPageLocation = () => {
               placeholder="Email Address"
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400 transition"
             />
-           
             <textarea
               placeholder="Your Message"
               rows="5"
@@ -46,10 +45,10 @@ const ContactPageLocation = () => {
 
         {/* Right side: Live Location */}
         <motion.div
-          initial={{ opacity: 0, x: 100 }}
+          initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.5 }}
           className="flex-1 mt-8 md:mt-0 rounded-3xl shadow-xl overflow-hidden"
           style={{ minHeight: "100%" }}
         >

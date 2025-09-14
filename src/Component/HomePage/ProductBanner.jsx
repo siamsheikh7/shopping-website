@@ -5,11 +5,9 @@ const ProductBanner = () => {
   return (
     <section className="w-full mt-20">
       <div
-        className="relative w-full h-[200px] md:h-[300px] lg:h-[300px] flex items-center"
+        className="relative w-full h-[200px] md:h-[300px] lg:h-[300px] flex items-center bg-center bg-cover"
         style={{
           backgroundImage: `url(${Background_img})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
         }}
       >
         {/* Overlay for better readability */}
@@ -40,4 +38,4 @@ const ProductBanner = () => {
   );
 };
 
-export default ProductBanner;
+export default React.memo(ProductBanner);

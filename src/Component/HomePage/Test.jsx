@@ -23,26 +23,25 @@ const Test = () => {
   return (
     <section className="bg-rose-50">
       <div className="max-w-6xl mx-auto px-6">
-
         <Swiper
           modules={[Autoplay]}
           spaceBetween={30}
           slidesPerView={4}
           loop={true}
           autoplay={{
-            delay: 0, // continuous flow
+            delay: 0,
             disableOnInteraction: false,
-            reverseDirection: true, // 🔥 right → left
+            reverseDirection: true,
           }}
           speed={4000}
-           breakpoints={{
+          breakpoints={{
             320: { slidesPerView: 1, spaceBetween: 10 },
             480: { slidesPerView: 3, spaceBetween: 15 },
             640: { slidesPerView: 3, spaceBetween: 15 },
             768: { slidesPerView: 3, spaceBetween: 20 },
             1024: { slidesPerView: 4, spaceBetween: 20 },
             1280: { slidesPerView: 6, spaceBetween: 20 },
-          }} // control speed (higher = slower scroll)
+          }}
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
@@ -51,6 +50,7 @@ const Test = () => {
                   <img
                     src={product.img}
                     alt={product.name}
+                    loading="lazy"
                     className="w-full h-25 object-cover rounded-xl transition-transform duration-500 hover:scale-110"
                   />
                 </div>
@@ -81,4 +81,4 @@ const Test = () => {
   );
 };
 
-export default Test;
+export default React.memo(Test);

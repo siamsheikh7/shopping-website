@@ -1,8 +1,59 @@
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlus, FaMinus, FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../Pages/Context/CartContext";
+
+const CartItem = memo(({ item, increaseQty, decreaseQty, confirmRemove }) => (
+  <motion.div
+    key={item.id}
+    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-xl p-4 hover:shadow transition"
+    whileHover={{ scale: 1.01 }}
+  >
+    <div className="flex items-center gap-4">
+      <img
+        src={item.img}
+        alt={item.name}
+        className="w-20 h-20 object-cover rounded-lg"
+      />
+      <div>
+        <h2 className="font-semibold text-gray-800 text-base sm:text-lg">
+          {item.name}
+        </h2>
+        <p className="text-gray-500 text-sm sm:text-base">${item.price}</p>
+      </div>
+    </div>
+
+    <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 gap-4">
+      <div className="flex items-center gap-2 justify-center">
+        <button
+          onClick={() => decreaseQty(item.id)}
+          className="p-2 bg-gray-100 rounded hover:bg-gray-200 transition"
+        >
+          <FaMinus />
+        </button>
+        <span className="w-6 text-center text-gray-700">{item.quantity}</span>
+        <button
+          onClick={() => increaseQty(item.id)}
+          className="p-2 bg-gray-100 rounded hover:bg-gray-200 transition"
+        >
+          <FaPlus />
+        </button>
+      </div>
+
+      <p className="font-semibold text-gray-800 text-base sm:text-lg text-center sm:text-left">
+        ${(item.price * item.quantity).toFixed(2)}
+      </p>
+
+      <button
+        onClick={() => confirmRemove(item.id)}
+        className="text-red-500 hover:text-red-700 transition text-center sm:text-left"
+      >
+        <FaTrash />
+      </button>
+    </div>
+  </motion.div>
+));
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -36,72 +87,17 @@ const Cart = () => {
           Your cart is empty.
         </p>
       ) : (
-        <motion.div
-          className="flex flex-col gap-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
+        <motion.div className="flex flex-col gap-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           {cart.map((item) => (
-            <motion.div
+            <CartItem
               key={item.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-xl p-4 hover:shadow transition"
-              whileHover={{ scale: 1.01 }}
-            >
-              {/* Product Info */}
-              <div className="flex items-center gap-4">
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  className="w-20 h-20 object-cover rounded-lg"
-                />
-                <div>
-                  <h2 className="font-semibold text-gray-800 text-base sm:text-lg">
-                    {item.name}
-                  </h2>
-                  <p className="text-gray-500 text-sm sm:text-base">
-                    ${item.price}
-                  </p>
-                </div>
-              </div>
-
-              {/* Quantity & Price Section */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 gap-4">
-                {/* Quantity Control */}
-                <div className="flex items-center gap-2 justify-center">
-                  <button
-                    onClick={() => decreaseQty(item.id)}
-                    className="p-2 bg-gray-100 rounded hover:bg-gray-200 transition"
-                  >
-                    <FaMinus />
-                  </button>
-                  <span className="w-6 text-center text-gray-700">
-                    {item.quantity}
-                  </span>
-                  <button
-                    onClick={() => increaseQty(item.id)}
-                    className="p-2 bg-gray-100 rounded hover:bg-gray-200 transition"
-                  >
-                    <FaPlus />
-                  </button>
-                </div>
-
-                {/* Price */}
-                <p className="font-semibold text-gray-800 text-base sm:text-lg text-center sm:text-left">
-                  ${(item.price * item.quantity).toFixed(2)}
-                </p>
-
-                {/* Delete Button */}
-                <button
-                  onClick={() => confirmRemove(item.id)}
-                  className="text-red-500 hover:text-red-700 transition text-center sm:text-left"
-                >
-                  <FaTrash />
-                </button>
-              </div>
-            </motion.div>
+              item={item}
+              increaseQty={increaseQty}
+              decreaseQty={decreaseQty}
+              confirmRemove={confirmRemove}
+            />
           ))}
 
-          {/* Checkout Button */}
           <motion.div
             className="flex justify-center sm:justify-end mt-6"
             initial={{ opacity: 0 }}
@@ -117,7 +113,7 @@ const Cart = () => {
         </motion.div>
       )}
 
-      {/* Popup Confirmation */}
+      {/* ✅ Lazy load popup only when needed */}
       <AnimatePresence>
         {popupItem && (
           <motion.div

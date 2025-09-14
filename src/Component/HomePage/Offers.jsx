@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { FaTruckFast } from "react-icons/fa6";
 import { MdAssignmentReturn, MdOutlinePayment } from "react-icons/md";
 import { VscWorkspaceTrusted } from "react-icons/vsc";
@@ -35,4 +35,4 @@ const Offers = () => {
   );
 };
 
-export default Offers;
+export default memo(Offers); // memo prevents unnecessary re-renders

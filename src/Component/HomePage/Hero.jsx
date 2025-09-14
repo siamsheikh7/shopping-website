@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import hero_img from '../../assets/hero.png';
 
 const Hero = () => {
@@ -26,11 +26,16 @@ const Hero = () => {
 
         {/* Right Image */}
         <div className='flex-1 flex justify-center md:justify-end'>
-          <img src={hero_img} alt="Hero" className='w-full max-w-sm sm:max-w-md md:max-w-full object-contain' />
+          <img 
+            src={hero_img} 
+            alt="Hero" 
+            className='w-full max-w-sm sm:max-w-md md:max-w-full object-contain' 
+            loading="lazy" // <-- Lazy load for faster initial page rendering
+          />
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Hero;
+export default memo(Hero); // memo prevents unnecessary re-renders

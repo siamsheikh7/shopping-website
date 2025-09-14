@@ -1,39 +1,78 @@
-import React from 'react'
-import Hero from '../Component/HomePage/Hero';
-import Offers from '../Component/HomePage/Offers';
-import Category from '../Component/HomePage/Category';
-import Product from '../Component/HomePage/Product';
-import TodayOffer from '../Component/HomePage/TodayOffer';
-import TodayOfferSecond from '../Component/HomePage/TodayOfferSecond';
-import Test from '../Component/HomePage/Test';
-import Banner from '../Component/HomePage/Banner';
-import TrendingProdcuts from '../Component/HomePage/TrendingProdcuts';
-import ProductBanner from '../Component/HomePage/ProductBanner';
-import AppsBanner from '../Component/HomePage/AppsBanner';
-import Brand from '../Component/HomePage/Brand';
-import OurBrand from '../Component/HomePage/OurBrand';
+import React, { Suspense, lazy } from "react";
 
+const Hero = lazy(() => import("../Component/HomePage/Hero"));
+const Offers = lazy(() => import("../Component/HomePage/Offers"));
+const Category = lazy(() => import("../Component/HomePage/Category"));
+const Product = lazy(() => import("../Component/HomePage/Product"));
+const TodayOffer = lazy(() => import("../Component/HomePage/TodayOffer"));
+const TodayOfferSecond = lazy(() => import("../Component/HomePage/TodayOfferSecond"));
+const Test = lazy(() => import("../Component/HomePage/Test"));
+const Banner = lazy(() => import("../Component/HomePage/Banner"));
+const TrendingProdcuts = lazy(() => import("../Component/HomePage/TrendingProdcuts"));
+const ProductBanner = lazy(() => import("../Component/HomePage/ProductBanner"));
+const AppsBanner = lazy(() => import("../Component/HomePage/AppsBanner"));
+const Brand = lazy(() => import("../Component/HomePage/Brand"));
+const OurBrand = lazy(() => import("../Component/HomePage/OurBrand"));
 
 const Home = () => {
   return (
     <>
-    <Hero/>
-    <Offers/>
-    <Category/>
-    <TodayOffer/>
-    <TodayOfferSecond/>
-    <Test/>
-    <Banner/>
-    <TrendingProdcuts/>
-    <ProductBanner/>
-    <Product />
-    <AppsBanner/>
-    <Brand/>
-    <OurBrand/>
-    
-        
+      <Suspense fallback={<div className="text-center p-4">Loading...</div>}>
+        <Hero />
+      </Suspense>
+
+      
+      <Suspense fallback={<div className="text-center p-4">Loading...</div>}>
+        <Offers />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Category />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <TodayOffer />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <TodayOfferSecond />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Test />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Banner />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <TrendingProdcuts />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <ProductBanner />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Product />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <AppsBanner />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Brand />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <OurBrand />
+      </Suspense>
+
+      
     </>
-  )
-}
+  );
+};
 
 export default Home;

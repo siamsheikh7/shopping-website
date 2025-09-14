@@ -2,7 +2,6 @@ import React from "react";
 import { FaStar } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-
 import "swiper/css";
 
 import offer_img_1 from "../../assets/watch.jpg";
@@ -31,7 +30,7 @@ const TodayOfferSecond = () => {
             delay: 0, // continuous flow
             disableOnInteraction: false,
           }}
-          speed={4000} // control speed
+          speed={4000}
           breakpoints={{
             320: { slidesPerView: 1, spaceBetween: 10 },
             480: { slidesPerView: 1.5, spaceBetween: 15 },
@@ -43,14 +42,17 @@ const TodayOfferSecond = () => {
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <div className="flex  sm:flex-row bg-white rounded-2xl gap-4 sm:gap-5 shadow-md p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div className="flex sm:flex-row bg-white rounded-2xl gap-4 sm:gap-5 shadow-md p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                
                 <div className="overflow-hidden rounded-xl flex-shrink-0">
                   <img
                     src={product.img}
                     alt={product.name}
+                    loading="lazy"
                     className="w-full sm:w-24 h-28 sm:h-28 object-cover rounded-xl transition-transform duration-500 hover:scale-110"
                   />
                 </div>
+
                 <div className="flex-1 text-left">
                   <h4 className="text-md sm:text-lg font-semibold text-gray-700">
                     {product.name}
@@ -78,4 +80,4 @@ const TodayOfferSecond = () => {
   );
 };
 
-export default TodayOfferSecond;
+export default React.memo(TodayOfferSecond);

@@ -1,9 +1,12 @@
-import React from "react";
+import React, { memo } from "react";
 import { FaStar } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
+import "swiper/css/pagination";
+
+// Full array of images (same as your original code)
 import brand_img_1 from '../../assets/Brand_1.png';
 import brand_img_2 from '../../assets/Brand_2.png';
 import brand_img_3 from '../../assets/brand-3.png';
@@ -30,6 +33,7 @@ import brand_img_23 from '../../assets/product-26.png';
 import brand_img_24 from '../../assets/product-34.png';
 import brand_img_25 from '../../assets/product-29.png';
 
+// Full brands array (same as original)
 const brands = [
   {
     id: 1,
@@ -125,8 +129,8 @@ const Brand = () => {
           modules={[Autoplay, Pagination]}
           spaceBetween={20}
           slidesPerView={3}
-          pagination
-          autoplay={{ delay: 2500 }}
+          pagination={{ clickable: true }}
+          autoplay={{ delay: 2500, disableOnInteraction: false }}
           breakpoints={{
             320: { slidesPerView: 1 },
             640: { slidesPerView: 2 },
@@ -142,7 +146,8 @@ const Brand = () => {
                     <img
                       src={brand.brandImg}
                       alt={brand.name}
-                      className="object-contain h-full"
+                      className="object-contain h-full w-full"
+                      loading="lazy" // <-- Lazy load for fast rendering
                     />
                   </div>
                   <div>
@@ -166,6 +171,7 @@ const Brand = () => {
                       src={img}
                       alt="product"
                       className="w-20 h-20 object-cover rounded-md shadow-sm hover:scale-105 transition-transform"
+                      loading="lazy" // <-- Lazy load
                     />
                   ))}
                 </div>
@@ -178,4 +184,4 @@ const Brand = () => {
   );
 };
 
-export default Brand;
+export default memo(Brand); // memo for performance

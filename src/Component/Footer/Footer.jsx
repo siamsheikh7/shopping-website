@@ -20,7 +20,7 @@ const Footer = () => {
             <a href="#" className="flex items-center justify-center sm:justify-start text-3xl font-bold text-white">
               Sh
               <span className="mx-1">
-                <img className="w-7 h-7" src={o_img} alt="logo" />
+                <img className="w-7 h-7" src={o_img} alt="logo" loading="lazy" />
               </span>
               pping
             </a>
@@ -94,10 +94,9 @@ const Footer = () => {
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <span className="text-sm text-center sm:text-left">We’re using safe payment for</span>
             <div className="flex gap-3 flex-wrap justify-center sm:justify-start">
-              <img src={payment_1} alt="PayPal" className="h-6" />
-              <img src={payment_2} alt="MasterCard" className="h-6" />
-              <img src={payment_4} alt="Card" className="h-6" />
-              <img src={payment_5} alt="Bkash" className="h-6" />
+              {[payment_1, payment_2, payment_4, payment_5].map((img, i) => (
+                <img key={i} src={img} alt="Payment" className="h-6" loading="lazy" />
+              ))}
             </div>
           </div>
         </div>
